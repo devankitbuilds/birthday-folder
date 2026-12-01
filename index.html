@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Sarmistha! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lal:#a8121f; --lal-dark:#7a0b15; --shada:#fffaf0; --gold:#e9a820; --ink:#3a1216; --leaf:#2f7a4b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--lal);
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.12) 1.5px,transparent 0);
+  background-size:26px 26px;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:clamp(10px,3vw,32px);
+  overflow-x:hidden;
+}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* Laal-paar saree border card */
+.card{
+  width:min(100%,640px);
+  background:var(--shada);
+  border:10px solid var(--shada);
+  outline:6px solid var(--gold);
+  outline-offset:-2px;
+  box-shadow:0 0 0 8px var(--lal-dark),0 20px 50px rgba(0,0,0,.35);
+  padding:clamp(18px,5vw,40px) clamp(14px,4vw,34px) 28px;
+  text-align:center;
+  position:relative;
+  margin:10px 0 24px;
+}
+.alpona{display:block;width:70%;max-width:260px;margin:0 auto 6px}
+.alpona path,.alpona circle{fill:none;stroke:var(--lal);stroke-width:2;stroke-linecap:round}
+.sub{font-size:clamp(.95rem,3.5vw,1.1rem);color:var(--lal-dark)}
+h1{
+  font-family:"Tiro Bangla","Hind Siliguri",serif;
+  font-weight:400;
+  font-size:clamp(2rem,9vw,3.4rem);
+  line-height:1.2;color:var(--lal);margin:8px 0 2px;
+}
+.name{
+  font-family:"Tiro Bangla",serif;
+  font-size:clamp(1.6rem,7vw,2.6rem);color:var(--ink);
+}
+.en{font-size:clamp(1rem,3.8vw,1.25rem);margin-top:4px;color:var(--lal-dark)}
+
+/* Cake */
+.cake{width:min(260px,70%);margin:22px auto 8px}
+.flame{transform-origin:50% 100%;animation:flick .5s infinite alternate ease-in-out;transition:opacity .4s,transform .4s}
+.flame:nth-child(2){animation-delay:.15s}.flame:nth-child(3){animation-delay:.3s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.out .flame{opacity:0;transform:scale(.2);animation:none}
+.smoke{opacity:0}.out .smoke{animation:puff 1.6s ease-out}
+@keyframes puff{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-22px)}}
+
+button{
+  font:inherit;font-weight:600;cursor:pointer;
+  background:var(--lal);color:var(--shada);
+  border:2px solid var(--gold);border-radius:999px;
+  padding:12px 26px;font-size:1.05rem;
+  transition:transform .15s,background .15s;
+}
+button:hover{background:var(--lal-dark)}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+#wish{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s ease,opacity .8s ease .2s}
+#wish.show{max-height:1400px;opacity:1}
+.wish-box{margin-top:22px;padding:18px 14px;border-top:2px dashed var(--lal);border-bottom:2px dashed var(--lal)}
+.bn{font-family:"Tiro Bangla",serif;font-size:clamp(1.25rem,5vw,1.7rem);color:var(--lal);line-height:1.6}
+#typed{min-height:5.5em;font-size:clamp(1rem,3.9vw,1.15rem);line-height:1.75;margin-top:12px;white-space:pre-wrap}
+.sweets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.sweets span{
+  background:#fff;border:1.5px solid var(--gold);border-radius:999px;
+  padding:6px 14px;font-size:.95rem;
+}
+.kolkata{margin-top:20px;font-size:1.05rem;color:var(--leaf);font-weight:600}
+.from{margin-top:18px;font-style:italic;color:var(--lal-dark)}
+.again{margin-top:18px;background:transparent;color:var(--lal);border-color:var(--lal)}
+.again:hover{background:var(--lal);color:var(--shada)}
+.hint{margin-top:12px;font-size:.9rem;color:#7a5a5e}
+
+/* falling marigold petals */
+.petal{position:fixed;top:-30px;z-index:40;pointer-events:none;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+@media (max-width:380px){.card{border-width:6px;outline-width:4px}}
+@media (prefers-reduced-motion:reduce){.flame,.smoke{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<main class="card" id="card">
+  <svg class="alpona" viewBox="0 0 260 40" aria-hidden="true">
+    <path d="M10 20 Q35 0 60 20 T110 20 T160 20 T210 20 T250 20"/>
+    <circle cx="130" cy="20" r="6"/><circle cx="60" cy="20" r="3"/><circle cx="200" cy="20" r="3"/>
+  </svg>
+
+  <p class="sub">শুভ জন্মদিন</p>
+  <h1>Happy Birthday!</h1>
+  <p class="name">শর্মিষ্ঠা</p>
+  <p class="en">Sarmistha 🎉</p>
+
+  <svg class="cake" id="cake" viewBox="0 0 260 210" role="img" aria-label="Birthday cake with candles">
+    <ellipse cx="130" cy="196" rx="115" ry="10" fill="rgba(0,0,0,.12)"/>
+    <rect x="30" y="130" width="200" height="62" rx="10" fill="#a8121f"/>
+    <rect x="30" y="130" width="200" height="14" fill="#fffaf0"/>
+    <path d="M30 144 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 20 0" fill="#fffaf0"/>
+    <rect x="52" y="82" width="156" height="50" rx="10" fill="#e9a820"/>
+    <rect x="52" y="82" width="156" height="12" fill="#fffaf0"/>
+    <g fill="#2f7a4b"><circle cx="80" cy="165" r="5"/><circle cx="130" cy="170" r="5"/><circle cx="180" cy="165" r="5"/></g>
+    <g fill="#fffaf0"><circle cx="80" cy="112" r="5"/><circle cx="130" cy="112" r="5"/><circle cx="180" cy="112" r="5"/></g>
+    <g fill="#a8121f"><rect x="76" y="52" width="8" height="30" rx="2"/><rect x="126" y="52" width="8" height="30" rx="2"/><rect x="176" y="52" width="8" height="30" rx="2"/></g>
+    <g id="flames">
+      <path class="flame" d="M80 50 q-9-12 0-26 q9 14 0 26z" fill="#ffb300"/>
+      <path class="flame" d="M130 50 q-9-12 0-26 q9 14 0 26z" fill="#ffb300"/>
+      <path class="flame" d="M180 50 q-9-12 0-26 q9 14 0 26z" fill="#ffb300"/>
+    </g>
+    <g class="smoke" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round">
+      <path d="M80 44 q-6-8 0-16"/><path d="M130 44 q-6-8 0-16"/><path d="M180 44 q-6-8 0-16"/>
+    </g>
+  </svg>
+
+  <button id="blow" type="button">🕯️ Blow the candles!</button>
+  <p class="hint" id="hint">মোমবাতি নেভাতে বাটনে ক্লিক করো</p>
+
+  <section id="wish" aria-live="polite">
+    <div class="wish-box">
+      <p class="bn">জন্মদিনের অনেক অনেক শুভেচ্ছা, শর্মিষ্ঠা! 🌼</p>
+      <p id="typed"></p>
+      <div class="sweets">
+        <span>🍥 রসগোল্লা</span><span>🥣 মিষ্টি দই</span><span>🍬 সন্দেশ</span><span>☕ ভাঁড়ের চা</span>
+      </div>
+      <p class="kolkata">🚋 কলকাতার মতোই — মিষ্টি, রঙিন আর প্রাণবন্ত থেকো সবসময়! 🚕</p>
+      <p class="from" id="from"></p>
+      <button class="again" id="again" type="button">🎊 Celebrate again</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ✏️ Change these two if you like */
+const FROM = "Your Name";   // put your name here
+const MESSAGE =
+`Wishing you a very Happy Birthday, Sarmistha!
+
+May this year bring you endless smiles, good health, and success in everything you do. Thank you for being such a wonderful colleague — you make work feel lighter.
+
+Today, have extra mishti, lots of adda, and a cup of cha. Tomorrow too! 🎂
+
+ভালো থেকো, হাসিখুশি থেকো। শুভ জন্মদিন! ❤️`;
+
+const $ = id => document.getElementById(id);
+const cv = $("fx"), ctx = cv.getContext("2d");
+let W, H, pieces = [];
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener("resize", resize); resize();
+
+const COLORS = ["#a8121f","#e9a820","#fffaf0","#2f7a4b","#ff6f91","#ffb300"];
+function burst(x, y, n = 120){
+  for(let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+    pieces.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 5,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+      c: COLORS[Math.floor(Math.random() * COLORS.length)], life: 140 + Math.random() * 60});
+  }
+  if(pieces.length === n) loop();
+}
+function loop(){
+  ctx.clearRect(0, 0, W, H);
+  pieces = pieces.filter(p => p.life-- > 0 && p.y < H + 30);
+  for(const p of pieces){
+    p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.min(1, p.life / 40);
+    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+  if(pieces.length) requestAnimationFrame(loop); else ctx.clearRect(0, 0, W, H);
+}
+function petals(n = 28){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for(let i = 0; i < n; i++){
+    const el = document.createElement("div");
+    el.className = "petal"; el.textContent = Math.random() > .3 ? "🌼" : "🌸";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 4 + Math.random() * 5 + "s";
+    el.style.animationDelay = Math.random() * 2 + "s";
+    el.style.fontSize = 16 + Math.random() * 16 + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 11000);
+  }
+}
+let timer;
+function type(text){
+  clearInterval(timer); const t = $("typed"); t.textContent = ""; let i = 0;
+  const chars = Array.from(text);
+  timer = setInterval(() => {
+    t.textContent += chars[i++];
+    if(i >= chars.length) clearInterval(timer);
+  }, 28);
+}
+function celebrate(){
+  $("cake").classList.add("out");
+  $("blow").style.display = "none"; $("hint").style.display = "none";
+  burst(W / 2, H / 3, 160);
+  setTimeout(() => burst(W * .2, H / 2.5, 90), 350);
+  setTimeout(() => burst(W * .8, H / 2.5, 90), 600);
+  petals();
+  $("from").textContent = FROM && FROM !== "Your Name" ? "— শুভেচ্ছান্তে, " + FROM : "";
+  $("wish").classList.add("show");
+  setTimeout(() => type(MESSAGE), 500);
+  setTimeout(() => $("wish").scrollIntoView({behavior: "smooth", block: "center"}), 400);
+}
+$("blow").addEventListener("click", celebrate);
+$("again").addEventListener("click", () => {
+  burst(W / 2, H / 2.5, 170); petals(20);
+  setTimeout(() => burst(W * .25, H / 3, 90), 300);
+  setTimeout(() => burst(W * .75, H / 3, 90), 500);
+});
+</script>
+</body>
+</html>
